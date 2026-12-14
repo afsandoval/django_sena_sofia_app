@@ -31,6 +31,16 @@ def detalle_usuario(request, usuario_id):
     }
     return HttpResponse(template.render(context, request))
 
+# 3. Vista para filtrar usuarios por su nombre
+def filtrar_usuarios(request, nombre):
+    usuarios_filtrados = Usuario.objects.filter(nombre__icontains=nombre).values()
+    template = loader.get_template('usuarios_filtrados.html')
+    context = {
+        'usuarios_filtrados': usuarios_filtrados,
+    }
+    return HttpResponse(template.render(context, request))
+
+
     
     
     
