@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from usuarios.views import DashboardView
 
 urlpatterns = [
     path('usuarios/', include('usuarios.urls')),
     path("aprendices/", include("aprendices.urls")),
     path('admin/', admin.site.urls),
+    
+    # Ruta raíz del proyecto: carga templates/dashboard.html
+    path('', DashboardView.as_view(), name='dashboard'),
 ]

@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+
+{% block title %}
+  Gestion de Usuarios
+{% endblock %}
+
+
+{% block content %}
+
+  <h1>Lista de Usuarios</h1>
+  
+  <ul>
+    {% for usuario in usuarios_html %}
+      <li>{{ usuario.nombre }} {{ usuario.apellido }}</li>
+    {% endfor %}
+  </ul>
+
+{% endblock %}

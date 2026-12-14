@@ -1,0 +1,149 @@
+/* Paleta de Colores Institucionales SENA */
+:root {
+    --sena-verde: #39A900;
+    --sena-verde-oscuro: #007832;
+    --sena-sidebar: #0B2B15;
+    --sena-sidebar-hover: #144524;
+    --sena-fondo: #F4F7F6;
+}
+
+body {
+    background-color: var(--sena-fondo);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Barra Lateral Fija (Sidebar) */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--sena-sidebar) 0%, #061A0D 100%);
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sena-verde), var(--sena-verde-oscuro));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 0 15px rgba(57, 169, 0, 0.4);
+}
+
+.sidebar-section {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #88B393;
+    padding: 1.2rem 1.2rem 0.4rem;
+    font-weight: 600;
+}
+
+.sidebar .nav-link {
+    color: #D2E3D7;
+    padding: 0.7rem 1.2rem;
+    margin: 0.15rem 0.8rem;
+    border-radius: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--sena-sidebar-hover);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--sena-verde);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(57, 169, 0, 0.35);
+}
+
+/* Contenedor Principal */
+.main-wrapper {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+/* Barra Superior (Topbar) */
+.topbar {
+    background-color: #fff;
+    border-bottom: 1px solid #E5ECE8;
+    padding: 0.75rem 1.5rem;
+}
+
+/* Banner Principal estilo Dashboard */
+.hero-sena {
+    background: linear-gradient(135deg, var(--sena-sidebar) 0%, var(--sena-verde-oscuro) 60%, var(--sena-verde) 100%);
+    border-radius: 1rem;
+    color: #fff;
+    padding: 2rem;
+}
+
+/* Botón Principal SENA */
+.btn-sena {
+    background-color: var(--sena-verde);
+    border-color: var(--sena-verde);
+    color: #fff;
+}
+
+.btn-sena:hover {
+    background-color: var(--sena-verde-oscuro);
+    border-color: var(--sena-verde-oscuro);
+    color: #fff;
+}
+
+/* Tarjetas Elevadas */
+.card-sena {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 120, 50, 0.12);
+}
+
+/* Encabezado de Tabla Institucional */
+.thead-sena {
+    background-color: var(--sena-sidebar) !important;
+    color: #fff;
+}
+
+/* Adaptación Responsive */
+@media (max-width: 992px) {
+    .sidebar {
+        margin-left: -260px;
+    }
+    .sidebar.show {
+        margin-left: 0;
+    }
+    .main-wrapper {
+        margin-left: 0;
+    }
+}

@@ -1,21 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle Usuario</title>
-</head>
-<body>
-    <h1>Detalle del Usuario</h1>
-    <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
-    <p><strong>Apellido:</strong> {{ usuario.apellido }}</p>
-    <p><strong>Correo Personal:</strong> {{ usuario.correo_personal }}</p>
-    <p><strong>Teléfono:</strong> {{ usuario.telefono }}</p>
-    <p><strong>Dirección:</strong> {{ usuario.direccion }}</p>
-    <p><strong>Estado:</strong> {{ usuario.estado|yesno:"Activo,Inactivo" }}</p>
+{% extends 'base.html' %}
 
-    <p><a href="{% url 'lista_usuarios' %}">Volver a Lista de Usuarios</a></p>
-    
-</body>
-</html>
+{% block title %}Detalle de Usuario | SENA SOFIA APP{% endblock %}
+{% block breadcrumb %}Detalle de Usuario{% endblock %}
 
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-sena overflow-hidden">
+            <div class="hero-sena rounded-0 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                        <i class="bi bi-person-fill fs-1 text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 fw-bold">{{ usuario.nombre }} {{ usuario.apellido }}</h4>
+                        <span class="opacity-75">Documento: {{ usuario.documento }}</span>
+                    </div>
+                </div>
+                {% if usuario.estado %}
+                    <span class="badge bg-white text-success px-3 py-2 rounded-pill fw-bold">
+                        <i class="bi bi-check-circle-fill me-1"></i> Activo
+                    </span>
+                {% else %}
+                    <span class="badge bg-dark bg-opacity-50 text-white px-3 py-2 rounded-pill">
+                        <i class="bi bi-x-circle-fill me-1"></i> Inactivo
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="card-body p-4">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between py-3">
+                        <span class="text-muted"><i class="bi bi-hash me-2 text-success"></i>ID Interno</span>
+                        <span class="fw-semibold">{{ usuario.id }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between py-3">
+                        <span class="text-muted"><i class="bi bi-envelope-fill me-2 text-success"></i>Correo Personal</span>
+                        <span class="fw-semibold">{{ usuario.correo_personal }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between py-3">
+                        <span class="text-muted"><i class="bi bi-telephone-fill me-2 text-success"></i>Teléfono</span>
+                        <span class="fw-semibold">{{ usuario.telefono }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between py-3">
+                        <span class="text-muted"><i class="bi bi-geo-alt-fill me-2 text-success"></i>Dirección</span>
+                        <span class="fw-semibold">{{ usuario.direccion }}</span>
+                    </li>
+                </ul>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'lista_usuarios' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Volver al Listado
+                    </a>
+                    <a href="{% url 'editar_usuario' usuario.id %}" class="btn btn-sena">
+                        <i class="bi bi-pencil-square me-1"></i> Modificar Datos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

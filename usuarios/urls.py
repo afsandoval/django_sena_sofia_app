@@ -3,9 +3,12 @@ from . import views
 
 urlpatterns = [ 
     path('saludar/', views.saludar, name='saludo'), 
-    path('lista/', views.usuarios, name='lista_usuarios'),
-    # Ruta dinámica: <int:usuario_id> captura un número entero desde la URL y lo pasa como argumento 'id' a la función 
-    path('detalle/<int:usuario_id>/', views.detalle_usuario, name='detalle_usuario'),
-    path('filtrar/<str:nombre>/', views.filtrar_usuarios, name='filtrar_usuarios')
+    
+    #Vistas Basadas en Clases (CBVs), cada clase debe invocarse utilizando el método .as_view(). 
+    path('lista/', views.UsuarioListView.as_view(), name='lista_usuarios'),
+    path('crear/', views.UsuarioCreateView.as_view(), name='crear_usuario'),
+    path('<int:usuario_id>/', views.UsuarioDetailView.as_view(), name='detalle_usuario'),
+    path('<int:usuario_id>/editar/', views.UsuarioUpdateView.as_view(), name='editar_usuario'),
+    path('<int:usuario_id>/eliminar/', views.UsuarioDeleteView.as_view(), name='eliminar_usuario'),
 ]
 

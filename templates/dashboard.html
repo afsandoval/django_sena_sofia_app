@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Control | SENA SOFIA APP{% endblock %}
+{% block breadcrumb %}Panel de Control{% endblock %}
+
+{% block content %}
+<!-- Banner de Bienvenida -->
+<div class="hero-sena mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3 shadow-sm">
+    <div>
+        <small class="text-uppercase opacity-75 fw-semibold">
+            <i class="bi bi-activity me-1"></i> Panel de Control
+        </small>
+        <h2 class="fw-bold mb-1">Bienvenido, Administrador</h2>
+        <p class="mb-0 opacity-75">Resumen general del sistema • SENA SOFIA APP</p>
+    </div>
+    <span class="badge bg-white bg-opacity-25 px-3 py-2 rounded-pill">
+        <i class="bi bi-check-circle-fill text-light me-1"></i> SISTEMA ACTIVO
+    </span>
+</div>
+
+<!-- Indicadores Clave (KPIs) -->
+<h6 class="text-muted fw-semibold mb-3">Indicadores Clave</h6>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-sena text-white" style="background: linear-gradient(135deg, #007832, #39A900);">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-uppercase opacity-75 fw-semibold">Total Usuarios</small>
+                    <h2 class="fw-bold display-6 my-1">{{ total_usuarios }}</h2>
+                    <span class="badge bg-white bg-opacity-25">Todos los registros</span>
+                </div>
+                <i class="bi bi-people-fill display-4 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-sena text-white" style="background: linear-gradient(135deg, #0B2B15, #1D5E31);">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-uppercase opacity-75 fw-semibold">Usuarios Activos</small>
+                    <h2 class="fw-bold display-6 my-1">{{ usuarios_activos }}</h2>
+                    <span class="badge bg-white bg-opacity-25">Estado habilitado</span>
+                </div>
+                <i class="bi bi-person-check-fill display-4 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-sena text-white" style="background: linear-gradient(135deg, #3A4D3F, #5C7563);">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <small class="text-uppercase opacity-75 fw-semibold">Usuarios Inactivos</small>
+                    <h2 class="fw-bold display-6 my-1">{{ usuarios_inactivos }}</h2>
+                    <span class="badge bg-white bg-opacity-25">Estado deshabilitado</span>
+                </div>
+                <i class="bi bi-person-slash display-4 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones Rápidas -->
+<h6 class="text-muted fw-semibold mb-3">Acciones Rápidas</h6>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-md-4">
+        <a href="{% url 'crear_usuario' %}" class="text-decoration-none">
+            <div class="card card-sena card-hover p-3 d-flex flex-row align-items-center gap-3">
+                <div class="bg-success bg-opacity-10 text-success p-3 rounded-3">
+                    <i class="bi bi-person-plus-fill fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 text-dark fw-bold">Registrar Usuario</h6>
+                    <small class="text-muted">Crear nuevo registro</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <a href="{% url 'lista_usuarios' %}" class="text-decoration-none">
+            <div class="card card-sena card-hover p-3 d-flex flex-row align-items-center gap-3">
+                <div class="bg-success bg-opacity-10 text-success p-3 rounded-3">
+                    <i class="bi bi-table fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 text-dark fw-bold">Gestionar Usuarios</h6>
+                    <small class="text-muted">Consultar, editar y eliminar</small>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Registros Recientes -->
+<div class="card card-sena">
+    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold text-dark">
+            <i class="bi bi-clock-history text-success me-2"></i>Registros Recientes
+        </h6>
+        <a href="{% url 'lista_usuarios' %}" class="btn btn-sm btn-outline-success rounded-pill">
+            Ver todos <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Documento</th>
+                    <th>Usuario</th>
+                    <th>Correo Personal</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios_recientes %}
+                <tr>
+                    <td class="fw-semibold">{{ u.documento }}</td>
+                    <td>{{ u.nombre }} {{ u.apellido }}</td>
+                    <td>{{ u.correo_personal }}</td>
+                    <td>
+                        {% if u.estado %}
+                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{% url 'detalle_usuario' u.id %}" class="btn btn-sm btn-outline-success">
+                            <i class="bi bi-eye"></i> Ver
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        Aún no hay usuarios registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

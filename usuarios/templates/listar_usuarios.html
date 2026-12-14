@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestión de Usuarios | SENA SOFIA APP{% endblock %}
+{% block breadcrumb %}Directorio de Usuarios{% endblock %}
+
+{% block extra_css %}
+<!-- DataTables con integración Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="card card-sena">
+    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h5 class="mb-0 fw-bold text-dark">
+                <i class="bi bi-people-fill text-success me-2"></i>Listado de Usuarios
+            </h5>
+            <small class="text-muted">Administra los usuarios registrados en SENA SOFIA APP</small>
+        </div>
+        <a href="{% url 'crear_usuario' %}" class="btn btn-sena rounded-pill px-4">
+            <i class="bi bi-person-plus-fill me-1"></i> Nuevo Usuario
+        </a>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tablaUsuarios" class="table table-striped table-hover align-middle w-100">
+                <thead>
+                    <tr>
+                        <th class="thead-sena">ID</th>
+                        <th class="thead-sena">Documento</th>
+                        <th class="thead-sena">Nombre Completo</th>
+                        <th class="thead-sena">Correo Personal</th>
+                        <th class="thead-sena">Teléfono</th>
+                        <th class="thead-sena">Estado</th>
+                        <th class="thead-sena text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usuario in usuarios %}
+                    <tr>
+                        <td>{{ usuario.id }}</td>
+                        <td class="fw-semibold">{{ usuario.documento }}</td>
+                        <td>{{ usuario.nombre }} {{ usuario.apellido }}</td>
+                        <td>{{ usuario.correo_personal }}</td>
+                        <td>{{ usuario.telefono }}</td>
+                        <td>
+                            {% if usuario.estado %}
+                                <span class="badge bg-success rounded-pill">
+                                    <i class="bi bi-check-circle me-1"></i>Activo
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary rounded-pill">
+                                    <i class="bi bi-x-circle me-1"></i>Inactivo
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <!-- Ver Detalles -->
+                                <a href="{% url 'detalle_usuario' usuario.id %}"
+                                   class="btn btn-outline-info"
+                                   title="Ver Detalles">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <!-- Modificar -->
+                                <a href="{% url 'editar_usuario' usuario.id %}"
+                                   class="btn btn-outline-warning"
+                                   title="Modificar Usuario">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <!-- Eliminar (abre el Modal de confirmación) -->
+                                <button type="button"
+                                        class="btn btn-outline-danger btn-eliminar"
+                                        title="Eliminar Usuario"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminar"
+                                        data-url="{% url 'eliminar_usuario' usuario.id %}"
+                                        data-nombre="{{ usuario.nombre }} {{ usuario.apellido }}">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación de Eliminación -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body py-4">
+                <p class="mb-0">
+                    ¿Estás seguro de que deseas eliminar al usuario
+                    <strong id="nombreUsuarioEliminar"></strong>?
+                    <br><small class="text-muted">Esta acción eliminará el registro permanentemente.</small>
+                </p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="formEliminar" method="POST" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3-fill me-1"></i> Sí, Eliminar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#tablaUsuarios').DataTable({
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
+            },
+            pageLength: 10,
+            // Deshabilita ordenamiento y filtrado en la columna de Acciones (índice 6)
+            columnDefs: [
+                { orderable: false, searchable: false, targets: 6 }
+            ]
+        });
+
+        // Delegación de eventos para soportar la paginación de DataTables
+        $('#tablaUsuarios').on('click', '.btn-eliminar', function () {
+            const url = $(this).data('url');
+            const nombre = $(this).data('nombre');
+            $('#formEliminar').attr('action', url);
+            $('#nombreUsuarioEliminar').text(nombre);
+        });
+    });
+</script>
+{% endblock %}
